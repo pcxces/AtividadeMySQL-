@@ -1,0 +1,78 @@
+CREATE DATABASE tunestream;
+USE tunestream;
+
+CREATE TABLE Cliente (
+id_utilizador INT AUTO_INCREMENT PRIMARY KEY,
+nome VARCHAR (50),
+email VARCHAR (50),
+senha VARCHAR (255),
+tipo_conta VARCHAR (50),
+data_registro DATE
+
+);
+
+CREATE TABLE Artista (
+id_artista INT AUTO_INCREMENT PRIMARY KEY,
+nome_artistico VARCHAR (50),
+pais VARCHAR (100),
+biografia VARCHAR (200)
+
+);
+
+CREATE TABLE Album (
+id_album INT AUTO_INCREMENT PRIMARY KEY,
+titulo VARCHAR (50),
+data_lancamento DATE,
+genero VARCHAR (100),
+id_artista INT,
+
+FOREIGN KEY (id_artista)
+REFERENCES Artista (id_artista)
+
+);
+
+CREATE TABLE Royalty (
+id_royalty INT AUTO_INCREMENT PRIMARY KEY,
+valor DECIMAL (10,2),
+data_pagamento DATE,
+id_artista INT,
+
+FOREIGN KEY (id_artista)
+REFERENCES Artista (id_artista)
+
+);
+
+CREATE TABLE Audio (
+id_audio INT AUTO_INCREMENT PRIMARY KEY,
+titulo VARCHAR (50),
+duracao INT,
+tipo VARCHAR (100),
+numero_reproducoes INT,
+id_album INT,
+
+FOREIGN KEY (id_album)
+REFERENCES Album (id_album)
+
+);
+
+CREATE TABLE Historico_reproducao (
+id_historico INT AUTO_INCREMENT PRIMARY KEY,
+data_producao DATE,
+tempo_ouvido TIME,
+id_utilizador INT,
+
+FOREIGN KEY (id_utilizador)
+REFERENCES Cliente (id_utilizador)
+
+);
+
+CREATE TABLE Playlist (
+id_playlist INT AUTO_INCREMENT PRIMARY KEY,
+nome VARCHAR (50),
+data_criacao DATE,
+id_utilizador INT,
+
+FOREIGN KEY (id_utilizador)
+REFERENCES Cliente (id_utilizador)
+
+);
