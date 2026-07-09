@@ -1,0 +1,84 @@
+CREATE DATABASE LogisTruck;
+USE LogisTruck;
+
+CREATE TABLE Motorista (
+    id_motorista INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(50),
+    CPF VARCHAR(11),
+    telefone VARCHAR(12),
+    CNH ENUM('Caminhão', 'Moto', 'Carro') NOT NULL,
+    
+    CONSTRAINT uc_CPF UNIQUE (CPF),
+    CONSTRAINT uc_telefone UNIQUE (telefone)
+);
+
+CREATE TABLE Caminhao (
+    id_caminhao INT AUTO_INCREMENT PRIMARY KEY,
+    placa VARCHAR(7),
+    modelo VARCHAR(50),
+    ano YEAR,
+    capacidade_carga INT,
+	status_entrega ENUM('Em entrega', 'Entregue', 'Problemas na entrega', 'Em transito') NOT NULL,
+       
+    CONSTRAINT uc_placa UNIQUE (Placa)
+);
+
+CREATE TABLE Consumo_combustivel (
+    id_consumo INT AUTO_INCREMENT PRIMARY KEY,
+    id_caminhao INT,
+    data_abastecimento DATE,
+    litros INT,
+    valor DECIMAL(10,2),
+    km_atual INT,
+    
+    FOREIGN KEY (id_caminhao) REFERENCES Caminhao (id_caminhao)
+);
+
+CREATE TABLE Manutencao (
+    id_manutencao INT AUTO_INCREMENT PRIMARY KEY,
+    id_caminhao INT,
+    data_manutencao DATE,
+    tipo VARCHAR(50),
+    custo DECIMAL(10,2),
+    descricao VARCHAR(50),
+    
+    FOREIGN KEY (id_caminhao) REFERENCES Caminhao (id_caminhao)
+);
+
+CREATE TABLE Cliente_B2B (
+    id_cliente INT AUTO_INCREMENT PRIMARY KEY,
+    razao_social VARCHAR(100),
+    CNPJ VARCHAR(14),
+    telefone CHAR(12),
+    endereco VARCHAR(55),
+    email VARCHAR(50),
+    
+    CONSTRAINT uc_CNPJ UNIQUE (CNPJ),
+    CONSTRAINT uc_telefone UNIQUE (Telefone),
+    CONSTRAINT uc_email UNIQUE (Email)
+);
+
+CREATE TABLE Rota_entrega (
+    id_rota INT AUTO_INCREMENT PRIMARY KEY,
+    id_caminhao INT,
+    id_motorista INT,
+    id_cliente INT,
+    origem VARCHAR(50),
+    destino VARCHAR(50),
+    distancia_km INT,
+    data_entrega DATE,
+    
+    FOREIGN KEY (id_caminhao) REFERENCES Caminhao (id_caminhao),
+    FOREIGN KEY (id_motorista) REFERENCES Motorista (id_motorista),
+    FOREIGN KEY (id_cliente) REFERENCES Cliente_B2B (id_cliente)
+);
+
+CREATE TABLE Carga (
+    id_carga INT AUTO_INCREMENT PRIMARY KEY,
+    id_rota INT,
+    descricao VARCHAR(50),
+    peso INT,
+    tipo_carga VARCHAR(50),
+    
+    FOREIGN KEY (id_rota) REFERENCES Rota_entrega (id_rota)
+);
